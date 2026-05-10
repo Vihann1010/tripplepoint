@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://i.ibb.co">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tripple Point - Excellence in Physics Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9f9f9;
+            --bg-hero: linear-gradient(135deg, #f5f5f5 0%, #e8f5e9 100%);
+            --text-primary: #333;
+            --text-secondary: #666;
+            --text-muted: #bdc3c7;
+            --card-bg: #ffffff;
+            --nav-shadow: rgba(0,0,0,0.1);
+            --card-shadow: rgba(0,0,0,0.08);
+            --border-color: #34495e;
+        }
+
+        body.dark-mode {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-hero: linear-gradient(135deg, #2d2d2d 0%, #1a3a1a 100%);
+            --text-primary: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --text-muted: #7a7a7a;
+            --card-bg: #2d2d2d;
+            --nav-shadow: rgba(0,0,0,0.5);
+            --card-shadow: rgba(0,0,0,0.3);
+            --border-color: #444;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--bg-primary);
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* Scholarship Banner */
+        .scholarship-banner {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .scholarship-banner::before {
+            content: '⚡';
+            position: absolute;
+            left: 10%;
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        .scholarship-banner::after {
+            content: '⚡';
+            position: absolute;
+            right: 10%;
+            font-size: 2rem;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.7;
+            }
+        }
+
+        .banner-close {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* Floating Chatbot Button */
+        .floating-chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .chatbot-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .chatbot-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        .chatbot-btn::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #ff4757;
+            border-radius: 50%;
+            border: 3px solid white;
+            animation: pulse 1.5s infinite;
+        }
+
+        .chatbot-tooltip {
+            position: absolute;
+            right: 80px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            color: #333;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            white-space: nowrap;
+            font-weight: 600;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .floating-chatbot:hover .chatbot-tooltip {
+            opacity: 1;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--card-bg);
+            box-shadow: 0 2px 10px var(--nav-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid #27ae60;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: normal;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #27ae60;
+        }
+
+        .contact-btn {
+            background: #27ae60;
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #229954;
+        }
+
+        .dark-mode-toggle {
+            background: var(--card-bg);
+            border: 2px solid #27ae60;
+            color: var(--text-primary);
+            padding: 0.6rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .dark-mode-toggle:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        /* Navigation Chatbot Button */
+        .nav-chatbot-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .nav-chatbot-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-chatbot-btn .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff4757;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: var(--bg-hero);
+            padding: 4rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .director-message {
+            background: rgba(255,255,255,0.8);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #27ae60;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .director-message {
+            background: rgba(45,45,45,0.8);
+        }
+
+        .director-message p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.5rem;
+        }
+
+        .director-message p:first-child {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-content .highlight {
+            color: #27ae60;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-orange {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .badge-green {
+            background: #e8f5e9;
+            color: #27ae60;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .badge-green:hover {
+            background: #27ae60;
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .hero-image {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--card-shadow);
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Key Features Highlight */
+        .key-features {
+            background: var(--bg-primary);
+            padding: 2rem 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .key-features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .key-feature-item {
+            padding: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .key-feature-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .key-feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .key-feature-item h3 {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .key-feature-item p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Chatbot Section */
+        .chatbot-section {
+            padding: 2.5rem 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chatbot-section::before {
+            content: '🤖';
+            position: absolute;
+            font-size: 12rem;
+            opacity: 0.1;
+            right: -3%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .chatbot-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .chatbot-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .chatbot-content p {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .chatbot-features {
+            list-style: none;
+            margin-bottom: 1.2rem;
+        }
+
+        .chatbot-features li {
+            padding: 0.3rem 0;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .chatbot-features li::before {
+            content: '✓';
+            background: rgba(255,255,255,0.2);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+
+        .chatbot-cta-btn {
+            background: white;
+            color: #667eea;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            font-size: 0.9rem;
+        }
+
+        .chatbot-cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .chatbot-image {
+            text-align: center;
+            font-size: 8rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* About Section */
+        .about {
+            padding: 3rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--card-shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.8rem;
+            color: #27ae60;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 3rem 2rem;
+            background: var(--bg-primary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--card-shadow);
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 0.8rem;
+            left: 0.8rem;
+            font-size: 3rem;
+            color: #27ae60;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .testimonial-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .testimonial-info h4 {
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .testimonial-info p {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+
+        .testimonial-rating {
+            color: #ffd700;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            font-style: italic;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+
+        /* Rankers Section */
+        .rankers {
+            padding: 3rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .rankers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .ranker-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--card-shadow);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ranker-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--card-shadow);
+        }
+
+        .ranker-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 0.8rem;
+            overflow: hidden;
+            border: 3px solid #27ae60;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .ranker-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .ranker-info h4 {
+            color: var(--text-primary);
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .ranker-score {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            display: inline-block;
+            margin-bottom: 0.4rem;
+        }
+
+        .ranker-board {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+.rankers-image-wrapper {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.rankers-image {
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+
+
+        /* Notes & Videos Section */
+        .content-section {
+            padding: 3rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .content-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px var(--card-shadow);
+        }
+
+        .content-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .content-icon {
+            width: 45px;
+            height: 45px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #27ae60;
+            font-size: 1.3rem;
+        }
+
+        .class-badge {
+            background: #fff3e0;
+            color: #f57c00;
+            padding: 0.3rem 0.7rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .content-card h3 {
+            margin-bottom: 0.4rem;
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .content-card p {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.3rem;
+            border: 2px solid #27ae60;
+            color: #27ae60;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 3rem 2rem;
+            background: var(--bg-primary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Info Section */
+        .query-form-section {
+            padding: 3rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-info-card {
+            background: var(--card-bg);
+            padding: 2rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px var(--card-shadow);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .contact-info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px var(--card-shadow);
+        }
+
+        .contact-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .contact-info-card h3 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-info-card p {
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-link {
+            display: inline-block;
+            color: #27ae60;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1.2rem;
+            border: 2px solid #27ae60;
+            border-radius: 5px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .contact-link:hover {
+            background: #27ae60;
+            color: white;
+        }
+
+        .contact-timing {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px var(--card-shadow);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .contact-timing p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-timing strong {
+            color: var(--text-primary);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .cta p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: white;
+            color: #27ae60;
+            padding: 0.9rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: transform 0.3s;
+            margin: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-about h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: #bdc3c7;
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #27ae60;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            color: #bdc3c7;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background: var(--card-bg);
+                width: 100%;
+                padding: 2rem;
+                box-shadow: 0 5px 15px var(--nav-shadow);
+                transition: left 0.3s ease;
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .key-features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rankers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .form-container {
+                padding: 1.5rem;
+            }
+
+            .chatbot-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chatbot-image {
+                font-size: 8rem;
+            }
+
+            .floating-chatbot {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .chatbot-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .chatbot-tooltip {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .key-features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rankers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .scholarship-banner {
+                font-size: 0.9rem;
+                padding: 0.8rem 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scholarship Banner -->
+    <div class="scholarship-banner" id="scholarshipBanner">
+        🎓 Limited Time: Apply for TPSAT Scholarship - Get Up to 50% Off on Course Fees! 🎓
+        <button class="banner-close" onclick="closeBanner()">×</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="https://i.ibb.co/GKrDxHC/Whats-App-Image-2025-11-05-at-16-18-53.jpg" alt="Tripple Point Logo">
+                </div>
+                <div>
+                    <div>Tripple Point</div>
+                    <div class="tagline">Swaroop Nagar, Kanpur</div>
+                </div>
+            </div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+                <li><a href="#videos" onclick="closeMobileMenu()">Videos</a></li>
+                <li><a href="#testimonials" onclick="closeMobileMenu()">Testimonials</a></li>
+                <li><a href="#contact" class="contact-btn" onclick="closeMobileMenu()">Contact</a></li>
+                <li><button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Master Physics with<br><span class="highlight">Tripple Point</span></h1>
+                <div class="director-message">
+                    <p><strong>A Message from the Director:</strong></p>
+                    <p>"With over 30 years of teaching experience, I believe that every student is gifted in their own special way. My aim at Tripple Point is to help them recognize and nurture their hidden talents — in classrooms, on stages, and in every walk of life."</p>
+                    <p style="margin-top: 0.5rem; font-weight: 600;">— Vijay Srivastava, HOD Physics</p>
+                </div>
+                <div class="hero-badges">
+                    <span class="badge badge-orange">🎯 Courses Tailored for ISC & CBSE Students</span>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://i.ibb.co/1GWzxKZw/Whats-App-Image-2025-10-31-at-16-26-39.jpg" alt="Vijay Srivastava - Director & Physics Teacher">
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Highlight -->
+    <section class="key-features">
+        <div class="key-features-grid">
+            <div class="key-feature-item">
+                <div class="key-feature-icon">⭐</div>
+                <h3>30+ Years Experience</h3>
+                <p>Expert teaching by Vijay Srivastava</p>
+            </div>
+            <div class="key-feature-item">
+                <div class="key-feature-icon">📚</div>
+                <h3>Latest Syllabus</h3>
+                <p>Updated CBSE & ISC curriculum</p>
+            </div>
+            <div class="key-feature-item">
+                <div class="key-feature-icon">🎓</div>
+                <h3>Free Demo Class</h3>
+                <p>Experience our teaching first</p>
+            </div>
+            <div class="key-feature-item">
+                <div class="key-feature-icon">💰</div>
+                <h3>Flexible Fee Structure</h3>
+                <p>Easy payment options available</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot Section -->
+    <section class="chatbot-section" id="chatbot">
+        <div class="chatbot-container">
+            <div class="chatbot-content">
+                <h2>Meet Trippy - Your AI Assistant 🤖</h2>
+                <p>Get instant help with admissions, study resources, and student support 24/7!</p>
+                <ul class="chatbot-features">
+                    <li> Instant Admission Help – Get quick answers about fees, location, and admission process in seconds.</li>
+                    <li> Professional study tips to keep you motivated , even during those late-night study hours!</li>
+                    <li> Focus & Wellness Mode – Use the built-in study timer and stress-relief tools to keep your mind calm and productivity high.</li>
+                </ul>
+                <a href="https://trippybytripplepoint.tiiny.site" target="_blank" class="chatbot-cta-btn">💬 Start Chatting with Trippy Now</a>
+            </div>
+            <div class="chatbot-image">
+                🤖
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">About Tripple Point</h2>
+            <p class="section-subtitle">
+                Founded and directed by <strong>Vijay Srivastava</strong>, Head of Department (Physics) with over <strong>30 years of teaching experience</strong>, 
+                Tripple Point is dedicated to providing exceptional physics education. We specialize in coaching students for 
+                <strong>ISC and CBSE boards</strong>, following the <strong>latest syllabus</strong> with a comprehensive learning system that 
+                combines theoretical knowledge with practical problem-solving skills. We offer <strong>flexible fee structures</strong> 
+                and <strong>free demo classes</strong> to help you make the right choice.
+            </p>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍🏫</div>
+                    <h3>Expert Faculty</h3>
+                    <p>Learn from Vijay Srivastava with 30+ years of proven track record in physics education</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Board-Specific Content</h3>
+                    <p>Comprehensive notes tailored for ISC and CBSE latest syllabus covering all topics in detail</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Proven Results</h3>
+                    <p>Consistently high success rates in board exams and competitive examinations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Student Success Stories</h2>
+            <p class="section-subtitle">Hear from our students who excelled in their board exams</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">AJ</div>
+                        <div class="testimonial-info">
+                            <h4>Ashutosh Jalan</h4>
+                            <p>CBSE Class 12 - 100/100</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        Sir's teaching methodology is exceptional. The way he explains complex concepts makes physics so easy to understand. Scored 100/100 in my CBSE boards thanks to Vijay Sir!
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">SS</div>
+                        <div class="testimonial-info">
+                            <h4>Shobhit Sharma</h4>
+                            <p>ISC Class 12 - 99/100</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        Vijay sir is more than a teacher. He is a guru, who will always be there for you, only thing he requires is consistency and perseverance. I would definitely recommend tripple point to make him your guru as well! Just work hard as he guides and you will be there where you desire!
+                    </p>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">VS</div>
+                        <div class="testimonial-info">
+                            <h4>Vihan Srivastava</h4>
+                            <p>ISC Class 12 - 99/100</p>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">
+                        Being a backbencher, scoring 99 felt impossible , until Vijay Sir.More than marks, he taught lessons that still guide me every day. Truly grateful to have learned from him.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   <!-- Rankers Section -->
+<section class="rankers" id="rankers">
+    <div class="container">
+        <h2 class="section-title">🏆 Our Top Rankers</h2>
+        <p class="section-subtitle">
+            Celebrating students who scored 99–100% in Physics (ISC & CBSE Boards)
+        </p>
+
+        <!-- Result Sheet Image -->
+        <div class="rankers-image-wrapper">
+            <img 
+                src="https://i.ibb.co/8nzK6rPw/Add-a-heading-7.png"
+                alt="Tripple Point Physics Board Results"
+                class="rankers-image"
+                loading="lazy"
+    decoding="async"
+    width="650"
+    height="420"
+    sizes="(max-width: 480px) 90vw,
+           (max-width: 768px) 80vw,
+           650px">
+            
+        </div>
+    </div>
+</section>
+
+    
+    <!-- Video Lectures Section -->
+    <section class="content-section" id="videos" style="background: var(--bg-primary);">
+        <div class="container">
+            <h2 class="section-title">Video Lectures</h2>
+            <p class="section-subtitle">Engaging video lectures with step-by-step explanations and problem-solving techniques</p>
+            
+            <div class="content-grid">
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <div class="content-icon">▶️</div>
+                        <span class="class-badge">Class 11</span>
+                    </div>
+                    <h3>Physics Video Lectures - Class 11th</h3>
+                    <p>🎬 Multiple Videos | Complete Course</p>
+                    <a href="https://www.youtube.com/@Tripplepointonline" target="_blank" class="btn">▶️ Watch on YouTube</a>
+                </div>
+                <div class="content-card">
+                    <div class="content-card-header">
+                        <div class="content-icon">▶️</div>
+                        <span class="class-badge">Class 12</span>
+                    </div>
+                    <h3>Physics Video Lectures - Class 12th</h3>
+                    <p>🎬 Multiple Videos | Complete Course</p>
+                    <a href="https://www.youtube.com/@Tripplepointonline" target="_blank" class="btn">▶️ Watch on YouTube</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Contact Info Section -->
+    <section class="query-form-section" id="query">
+        <div class="container">
+            <h2 class="section-title">Get in Touch for Queries</h2>
+            <p class="section-subtitle">Have questions? Reach out to us through any of the following channels</p>
+            
+            <div class="contact-info-grid">
+                <div class="contact-info-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Call Us</h3>
+                    <p>For immediate assistance</p>
+                    <a href="tel:+918808440044" class="contact-link">+91 8808440044</a>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">💬</div>
+                    <h3>WhatsApp</h3>
+                    <p>Quick and easy messaging</p>
+                    <a href="https://wa.me/918808440044?text=Hi%2C%20I%20have%20a%20query%20about%20physics%20coaching" target="_blank" class="contact-link">Message on WhatsApp</a>
+                </div>
+
+                <div class="contact-info-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email</h3>
+                    <p>Send us your detailed queries</p>
+                    <a href="mailto:tripplepoint2016@gmail.com" class="contact-link">tripplepoint2016@gmail.com</a>
+                </div>
+            </div>
+
+            <div class="contact-timing">
+                <p><strong>⏰ Available:</strong> Monday - Saturday | 03:00 PM - 08:00 PM</p>
+                <p><strong>📍 Location:</strong> Swaroop Nagar, Kanpur</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>Ready to Excel in Physics?</h2>
+            <p>Join hundreds of successful students who have achieved their academic goals with Tripple Point. Book your free demo class now!</p>
+            <a href="https://wa.me/918808440044?text=Hi%2C%20I%20want%20to%20enroll%20at%20Tripple%20Point" class="cta-btn">🎓 Enroll Now</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>🎓 Tripple Point</h3>
+                <p>Excellence in Physics Education under the guidance of Vijay Srivastava, HOD Physics with 30+ years of teaching experience. Specialized coaching for ISC & CBSE boards with latest syllabus.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#videos">Video Lectures</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#rankers">Top Rankers</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li>Director: Vijay Srivastava</li>
+                    <li>HOD -  Physics</li>
+                    <li>Phone: 8808440044</li>
+                    <li>Email: tripplepoint2016@gmail.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Tripple Point. All rights reserved. | ISC & CBSE Physics Coaching</p>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Button -->
+    <div class="floating-chatbot">
+        <a href="https://trippybytripplepoint.tiiny.site" target="_blank" class="chatbot-btn" title="Chat with Trippy">
+            🤖
+            <span class="chatbot-tooltip">Chat with Trippy!</span>
+        </a>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const button = document.querySelector('.dark-mode-toggle');
+            if (document.body.classList.contains('dark-mode')) {
+                button.textContent = '☀️';
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                button.textContent = '🌙';
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        }
+
+        // Check for saved dark mode preference
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            document.querySelector('.dark-mode-toggle').textContent = '☀️';
+        }
+
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        function closeBanner() {
+            const banner = document.getElementById('scholarshipBanner');
+            banner.style.display = 'none';
+            localStorage.setItem('bannerClosed', 'true');
+        }
+
+        // Check if banner was previously closed
+        if (localStorage.getItem('bannerClosed') === 'true') {
+            document.getElementById('scholarshipBanner').style.display = 'none';
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
